@@ -87,7 +87,7 @@ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{$('#answer').tex
 $('#pola').src=getComputedStyle(document.body,'::after').backgroundImage.match(/url\("?(data:[^")]+)/)[1];
 const why=['Gülünce her şeyi unutturuyorsun.','Yanında kendim olabiliyorum.','Bana bakışın yetiyor.','Sesin bana huzur veriyor.','Çünkü sen sensin, yavrum.'];let n=0;
 $('#why').onclick=()=>$('#reason').textContent=why[n++%why.length];
-['Bir tatlı ısmarlama','Sınırsız sarılma','Tartışmada haklı sayılma','Film seçme hakkı'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('#picked').textContent='Seçtiğin kupon: '+t;hearts()};$('#coupons').append(b)});
+['Bir tatlı ısmarlama','Sınırsız sarılma','Tartışmada haklı sayılma','İstediğin Kadar Saçma Konuşma Hakkı'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('#picked').textContent='Seçtiğin kupon: '+t;hearts()};$('#coupons').append(b)});
 let last=0,full=false;
 $('#miss').oninput=ev=>{const v=+ev.target.value;$('#missed').textContent=v<40?'Bu kadar mı? Kalbim kırıldı.':v<100?'Az kaldı, sonuna kadar kaydır.':'İşte bu! Ben de seni çok özledim.';
 if(v<100){full=false;if(Date.now()-last>500){last=Date.now();hearts('💔',6)}}else if(!full){full=true;document.querySelectorAll('.fly').forEach(x=>x.remove());hearts('💖',24)}};
